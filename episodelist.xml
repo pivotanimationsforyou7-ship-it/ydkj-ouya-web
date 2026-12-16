@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+     <string-array name="episodes">
+        <item>
+            <mystring> Episode 1: The Finger of the Month Club</mystring>
+            <id>1065</id>
+            <locked>0</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+         <item>
+            <mystring> Episode 2: Edi-Bowl Edible Toilets</mystring>
+            <id>1064</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 3: Cattle Pults</mystring>
+            <id>1063</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 4: A Hole Premium Holes</mystring>
+            <id>1062</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 5: Corn!</mystring>
+            <id>1061</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 6: The Vatican Gift Shoppe</mystring>
+            <id>1060</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 7: Mother Trucker: Truck Store for Women</mystring>
+            <id>1059</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 8: Chemi-Cal's Chemicals</mystring>
+            <id>1058</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 9: JFN: The Junk Food Network</mystring>
+            <id>1057</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 10: Optome-Tricks Novelty Eyewear</mystring>
+            <id>1056</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 11: The CIA Outlet Store</mystring>
+            <id>1055</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 12: Underwear Innovations, Inc.</mystring>
+            <id>1054</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 13: Just Bats</mystring>
+            <id>1053</id>
+            <locked>1</locked>
+            <pack>0</pack>
+            <seen>0</seen>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 14: Fun-Plus-One Sidecars</mystring>
+            <id>1052</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 15: No-Impact Anti-Exercise Equipment</mystring>
+            <id>1051</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 16: Eggcessories</mystring>
+            <id>1050</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 17: Complete Bulls#!t Antiques</mystring>
+            <id>1049</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+             <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 18: Mammary Lane Breast Emporium</mystring>
+            <id>1048</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+             <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring>Episode 19: Grin Reaper's Goofy Gravestones</mystring>
+            <id>1047</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 20: Animal Lover's Boutique</mystring>
+            <id>1046</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+             <prize>0</prize>
+            <playable>1</playable>
+        </item>
+        <item>
+            <mystring> Episode 21: Cookie Masterson's Closet</mystring>
+            <id>1045</id>
+            <locked>1</locked>
+            <seen>0</seen>
+            <pack>0</pack>
+            <prize>0</prize>
+            <playable>1</playable>
+        </item>
+   </string-array>
+</resources>

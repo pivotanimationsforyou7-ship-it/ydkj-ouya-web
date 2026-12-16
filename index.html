@@ -1,0 +1,196 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>You Don't Know Jack</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(1);transform-origin:center}
+#c{width:1280px;height:720px}
+#vid{position:fixed;display:none;z-index:10;background:#000;left:0;top:0;width:1280px;height:720px}
+#help{position:fixed;right:8px;bottom:8px;z-index:20;color:#fff;background:#000a;padding:6px 8px;font:12px monospace;border-radius:4px}
+#start{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;user-select:none}
+#start h1{font-size:44px;margin:0 0 14px;letter-spacing:2px}
+#start p{font-size:18px;color:#bbb;margin:0;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="stage"><div id="c"></div></div>
+<video id="vid" playsinline></video>
+<div id="help">4/R/F/V select &middot; 1-4 answers &middot; arrows move &middot; 5/6/7 screw &middot; 1 pick episode in lobby</div>
+<div id="start"><h1>YOU DON'T KNOW JACK</h1><p>Click here to start.<br>Press 4 (or R / F / V) to select and play.<br>On the green sign-in screen, press 1 to pick any episode.</p></div>
+
+<script>
+window.RufflePlayer = window.RufflePlayer || {};
+window.RufflePlayer.config = {
+  autoplay: 'on',
+  unmuteOverlay: 'hidden',
+  letterbox: 'off',
+  openUrlMode: 'allow',
+  allowNetworking: 'all',
+  publicPath: 'ruffle/'
+};
+</script>
+<script src="ruffle/ruffle.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // The patched engine calls these on the page. They are no-ops here.
+  ['InitializeNativeOverride', 'PrintLargeString', 'setPauseScreen', 'pauseGame',
+   'appear', 'pauseDecision', 'onMobileKey', 'openUDID', 'log'].forEach(function (n) {
+    window[n] = function () {
+      if (n === 'pauseDecision') return true;
+      return undefined;
+    };
+  });
+
+  var stage = document.getElementById('stage');
+  var vid = document.getElementById('vid');
+  var startBox = document.getElementById('start');
+  var player = null;
+  var started = false;
+  var pendingPlay = false;
+
+  function fitScale() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    fitVideo();
+  }
+
+  function fitVideo() {
+    if (!player) return;
+    var r = player.getBoundingClientRect();
+    vid.style.left = r.left + 'px';
+    vid.style.top = r.top + 'px';
+    vid.style.width = r.width + 'px';
+    vid.style.height = r.height + 'px';
+  }
+
+  function focusPlayer() {
+    if (!player) return;
+    try { player.focus(); } catch (e) {}
+    try {
+      if (player.shadowRoot) {
+        var cv = player.shadowRoot.querySelector('canvas');
+        if (cv && cv.focus) cv.focus();
+      }
+    } catch (e) {}
+  }
+
+  function tryPlay() {
+    pendingPlay = false;
+    try {
+      var p = vid.play();
+      if (p && p.catch) {
+        p.catch(function () { pendingPlay = true; });
+      }
+    } catch (e) {
+      pendingPlay = true;
+    }
+  }
+
+  function retryPlay() {
+    if (pendingPlay && vid.style.display !== 'none') tryPlay();
+  }
+  window.addEventListener('pointerdown', retryPlay, true);
+  window.addEventListener('keydown', retryPlay, true);
+
+  // HTML5 video bridge used by the patched engine.
+  window.videoLoad = function (url, autoPlay) {
+    if (window.__vfs && window.__vfs.resolve) {
+      var mapped = window.__vfs.resolve(url);
+      if (mapped) url = mapped;
+    }
+    fitVideo();
+    vid.src = url;
+    vid.load();
+    if (autoPlay) {
+      vid.style.display = 'block';
+      tryPlay();
+    }
+    return 0;
+  };
+  window.videoPlay = function () {
+    fitVideo();
+    vid.style.display = 'block';
+    tryPlay();
+    return 0;
+  };
+  window.videoPause = function () { vid.pause(); return 0; };
+  window.videoStop = function () {
+    vid.pause();
+    vid.removeAttribute('src');
+    vid.load();
+    vid.style.display = 'none';
+    setTimeout(focusPlayer, 0);
+    return 0;
+  };
+  window.videoHide = function () {
+    vid.style.display = 'none';
+    setTimeout(focusPlayer, 0);
+    return 0;
+  };
+  window.videoTime = function () { return vid.currentTime || 0; };
+  window.videoDuration = function () {
+    var d = vid.duration;
+    return isFinite(d) ? d : 0;
+  };
+  window.videoEnded = function () { return vid.ended ? 1 : 0; };
+  window.videoError = function () { return vid.error ? 1 : 0; };
+
+  function initRuffle() {
+    var ruffle = window.RufflePlayer.newest();
+    player = ruffle.createPlayer();
+    player.style.width = '1280px';
+    player.style.height = '720px';
+    document.getElementById('c').appendChild(player);
+    player.ruffle().load({
+      url: 'EngineMain.swf',
+      parameters: {},
+      allowScriptAccess: true
+    });
+    fitScale();
+    setTimeout(focusPlayer, 150);
+    player.addEventListener('pointerdown', function () {
+      setTimeout(focusPlayer, 0);
+    });
+  }
+
+  function startGame() {
+    if (started) return;
+    started = true;
+    var note = startBox.querySelector('p');
+    if (window.__vfs && window.__vfs.ready) {
+      if (note) note.textContent = 'Loading game...';
+      window.__vfs.ready().then(function () {
+        startBox.style.display = 'none';
+        initRuffle();
+      }, function (err) {
+        started = false;
+        if (note) note.textContent = 'Could not load the game: ' + err;
+      });
+    } else {
+      startBox.style.display = 'none';
+      initRuffle();
+    }
+  }
+
+  startBox.addEventListener('click', startGame);
+  window.addEventListener('keydown', function (e) {
+    if (!started && (e.key === 'Enter' || e.key === ' ')) startGame();
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (started && vid.style.display !== 'block' && startBox.style.display === 'none') {
+      if (!e.target || e.target === document.body || e.target === document.documentElement) {
+        focusPlayer();
+      }
+    }
+  });
+  window.addEventListener('resize', fitScale);
+  fitScale();
+})();
+</script>
+</body>
+</html>

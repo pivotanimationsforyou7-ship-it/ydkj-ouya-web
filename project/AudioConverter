@@ -1,0 +1,67 @@
+#!/bin/bash
+
+EXEC_OGGENC=oggenc
+EXEC_SOX=sox
+EXEC_FFMPEG=ffmpeg
+
+ASSETS_ROOT=media
+ASSETS_EXTENSION=wav
+ASSETS_NEW_EXTENSION=ogg
+
+echo YDKJ Music and generic audio converter from ${ASSETS_EXTENSION} to ${ASSETS_NEW_EXTENSION} for Android
+
+if [ ! -d "${ASSETS_ROOT}" ]; then
+   echo ERROR: Can\'t find ${ASSETS_ROOT}.
+   exit 1
+fi
+
+if [ "$1" == "--force" ]; then
+   force="true"
+else
+   force="false"
+fi
+
+echo Processing ${ASSETS_EXTENSION} files in ${ASSETS_ROOT}
+
+number=0
+number_audio=0
+number_audio_stereo=0
+
+filelist=`find ${ASSETS_ROOT} -name *.${ASSETS_EXTENSION} -print`
+
+for generic in ${filelist}; do
+   filename=`echo "${generic}" | sed "s/${ASSETS_EXTENSION}$/${ASSETS_NEW_EXTENSION}/"`
+   process="true"
+   if [ -f "${filename}" ]; then
+      if [ ${force} == "false" ]; then
+         process="false"
+      fi
+   fi
+   if [ ${process} == "true" ]; then
+      let "number = number + 1"
+      format=`file "${generic}"`
+      if echo ${format} | grep -q Stereo; then 
+         channels=Stereo; 
+         echo ${generic} is in stereo
+      else
+         channels=Mono; 
+      fi
+      samplerate=`echo ${format} | sed 's/.*\ \([0-9]*\)\ Hz/\1/g'`
+      echo Processing ${generic} ${samplerate}Hz ${channels}
+      if [ ${channels} == "Stereo" ]; then
+         ${EXEC_SOX} "${generic}" -t wav "${generic}.tmp.wav" rate 22050 
+		 ${EXEC_OGGENC} --quiet --bitrate 64 --serial 1 "${generic}.tmp.wav" --output="${filename}"
+         let "number_audio = number_audio + 1"
+         if [ ${channels} == "Stereo" ]; then
+            let "number_audio_stereo = number_audio_stereo + 1"
+         fi
+      else
+         # This is a sound effect (non looping)
+         ${EXEC_SOX} "${generic}" -t wav "${generic}.tmp.wav" rate 22050 
+		 ${EXEC_OGGENC} --quiet --bitrate 32 --serial 1 "${generic}.tmp.wav" --output="${filename}"
+         let "number_audio = number_audio + 1"
+      fi
+   fi
+done
+
+echo Found $number_audio audio files $number_audio_stereo stereo in ${ASSETS_ROOT}
